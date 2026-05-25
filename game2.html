@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Wisconsin Card Sorting Test (Analogue)</title>
+  <style>
+      body {
+          font-family: Arial, sans-serif;
+          background-color: #0b1020;
+          color: white;
+          text-align: center;
+          margin: 0;
+          padding: 20px;
+      }
+      #instructions {
+          background: green;
+          padding: 20px;
+          border-radius: 8px;
+          margin: 20px auto;
+          width: 75%;
+      }
+      .card-container {
+          display: flex;
+          justify-content: center;
+          margin: 20px 0;
+      }
+      .card {
+          width: 120px;
+          height: 120px;
+          margin: 10px;
+          background-color: lightgray;
+          display: grid;
+          grid-template-columns: repeat(2, 1fr);
+          align-items: center;
+          justify-items: center;
+          font-size: 42px;
+          border-radius: 12px;
+          cursor: pointer;
+          transition: transform 0.2s, background-color 0.3s;
+          overflow: hidden;
+      }
+      .card span { font-size: 40px; line-height: 1; }
+      .card:hover { transform: scale(1.1); }
+      .correct { background-color: lightgreen !important; }
+      .wrong { background-color: #3399ff !important; }
+      #feedback { margin-top: 20px; font-size: 22px; font-weight: bold; }
+      #nextBtn, #continueBtn {
+          margin-top: 20px;
+          padding: 10px 20px;
+          font-size: 18px;
+          border: none;
+          border-radius: 5px;
+          cursor: pointer;
+      }
+      #nextBtn { background: #008CBA; color: white; }
+      #continueBtn { background: orange; color: white; display: none; }
+  </style>
+</head>
+<body>
+
+<div id="instructions">
+  <h2>Wisconsin Card Sorting Test (Analogue)</h2>
+  <p>
+    In this task, you need to match the card shown on the left to one of the three cards
+    at the top of the screen.
+  </p>
+  <p>
+    Click on the card that you think matches. After your choice, you will receive feedback:
+    <br>- If your choice is <b>correct</b>, continue with the same rule.
+    <br>- If it is <b>incorrect</b>, try a different rule.
+  </p>
+  <p>
+    You may need to match according to <b>color</b>, <b>shape</b>, or <b>number</b>.
+    Once you find the correct rule, keep using it. But the rule will change from time to time,
+    so pay attention to the feedback.
+  </p>
+  <p><b>There are 60 trials in total.</b></p>
+  <hr style="border:1px solid white; width:80%;"><br>
+
+
+
+  <!-- pictorial representation -->
+  <div style="display:flex; justify-content:center; gap:20px; margin-top:10px;">
+    <div style="text-align:center;">
+      <div style="width:80px; height:80px; background:lightgray; border-radius:10px; display:flex; align-items:center; justify-content:center;">
+        <span style="color:red; font-size:40px;">●</span>
+      </div>
+      <small>Color (1st)</small>
+    </div>
+    <div style="text-align:center;">
+      <div style="width:80px; height:80px; background:lightgray; border-radius:10px; display:flex; align-items:center; justify-content:center;">
+        <span style="color:green; font-size:40px;">▲</span>
+      </div>
+      <small>Shape (2nd)</small>
+    </div>
+    <div style="text-align:center;">
+      <div style="width:80px; height:80px; background:lightgray; border-radius:10px; display:flex; align-items:center; justify-content:center;">
+        <span style="color:blue; font-size:30px;">＋＋＋</span>
+      </div>
+      <small>Number (3rd)</small>
+    </div>
+  </div>
+</div>
+
+<div id="game" style="display:none;">
+  <!-- Top target cards -->
+  <div class="card-container" id="targets">
+    <div class="card" data-shape="circle" data-color="red" data-number="1"><span style="color:red;">●</span></div>
+    <div class="card" data-shape="triangle" data-color="green" data-number="2"><span style="color:green;">▲</span><span style="color:green;">▲</span></div>
+    <div class="card" data-shape="plus" data-color="blue" data-number="3"><span style="color:blue;">＋</span><span style="color:blue;">＋</span><span style="color:blue;">＋</span></div>
+  </div>
+
+  <!-- Current card -->
+  <div class="card-container">
+    <div class="card" id="current-card"></div>
+  </div>
+
+  <div id="feedback"></div>
+  <button id="continueBtn">Continue (Space)</button>
+</div>
+
+<button id="nextBtn">Start Game</button>
+
+<script>
+  let trial = 0;
+  let correctStreak = 0;
+  let correctCount = 0;
+  let wrongCount = 0;
+  let gameOver = false;
+  let trialAnswered = false;
+
+  const rules = ["color", "shape", "number"];
+  let ruleIndex = 0;
+  let currentRule = rules[ruleIndex];
+
+  const feedback = document.getElementById("feedback");
+  const currentCard = document.getElementById("current-card");
+  const targets = document.querySelectorAll("#targets .card");
+  const continueBtn = document.getElementById("continueBtn");
+
+  function startGame() {
+    document.getElementById("instructions").style.display = "none";
+    document.getElementById("nextBtn").style.display = "none";
+    document.getElementById("game").style.display = "block";
+    nextTrial();
+  }
+
+  function generateCard() {
+    const shapes = ["circle", "triangle", "plus"];
+    const colors = ["red", "green", "blue"];
+    const numbers = [1, 2, 3];
+    const randomShape = shapes[Math.floor(Math.random() * shapes.length)];
+    const randomColor = colors[Math.floor(Math.random() * colors.length)];
+    const randomNumber = numbers[Math.floor(Math.random() * numbers.length)];
+
+    currentCard.innerHTML = "";
+    currentCard.dataset.shape = randomShape;
+    currentCard.dataset.color = randomColor;
+    currentCard.dataset.number = randomNumber;
+
+    let symbol = "";
+    if (randomShape === "circle") symbol = "●";
+    if (randomShape === "triangle") symbol = "▲";
+    if (randomShape === "plus") symbol = "＋";
+
+    for (let i = 0; i < randomNumber; i++) {
+      const span = document.createElement("span");
+      span.textContent = symbol;
+      span.style.color = randomColor;
+      currentCard.appendChild(span);
+    }
+  }
+
+  function handleChoice(e) {
+    if (trialAnswered) return;
+    trialAnswered = true;
+
+    const chosen = e.currentTarget;
+    const match = (chosen.dataset[currentRule] === currentCard.dataset[currentRule]);
+
+    if (match) {
+      chosen.classList.add("correct");
+      feedback.style.color = "lightgreen";
+      feedback.textContent = "Correct!";
+      correctCount++;
+      correctStreak++;
+      if (correctStreak >= 10) {
+        ruleIndex = (ruleIndex + 1) % rules.length;
+        currentRule = rules[ruleIndex];
+        correctStreak = 0;
+      }
+    } else {
+      chosen.classList.add("wrong");
+      feedback.style.color = "#3399ff";
+      feedback.textContent = "Wrong!";
+      wrongCount++;
+      correctStreak = 0;
+    }
+
+    continueBtn.style.display = "inline-block";
+  }
+
+  function nextTrial() {
+    if (gameOver) return;
+
+    feedback.textContent = "";
+    targets.forEach(c => c.classList.remove("correct", "wrong"));
+    continueBtn.style.display = "none";
+    trialAnswered = false;
+
+    if (trial >= 60) {
+      gameOver = true;
+      feedback.style.color = "lightgreen";
+      feedback.textContent = "Thank you for participating! 🎉";
+
+      window.parent.postMessage({
+        game: "game5",
+        result: {
+          correct: correctCount,
+          wrong: wrongCount,
+          totalTrials: trial
+        }
+      }, "*");
+      return;
+    }
+
+    trial++;
+    generateCard();
+  }
+
+  targets.forEach(c => c.addEventListener("click", handleChoice));
+  continueBtn.addEventListener("click", nextTrial);
+  document.getElementById("nextBtn").addEventListener("click", startGame);
+  document.addEventListener("keydown", e => {
+    if (e.code === "Space" && continueBtn.style.display === "inline-block") {
+      nextTrial();
+    }
+  });
+</script>
+
+</body>
+</html>

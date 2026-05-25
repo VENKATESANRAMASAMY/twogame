@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Memory Task Experiment</title>
+
+    <style>
+
+        body{
+            margin:0;
+            padding:0;
+            background:#020b24;
+            font-family:Arial, sans-serif;
+            color:white;
+            text-align:center;
+        }
+
+        .container{
+            width:90%;
+            max-width:900px;
+            margin:auto;
+            padding:20px;
+        }
+
+        h1{
+            font-size:65px;
+            font-weight:bold;
+            margin-top:20px;
+            margin-bottom:40px;
+        }
+
+        h2{
+            font-size:50px;
+            margin-bottom:40px;
+        }
+
+        .form-group{
+            margin:25px 0;
+        }
+
+        input, select{
+            width:70%;
+            padding:18px;
+            font-size:28px;
+            border:none;
+            border-radius:5px;
+        }
+
+        .radio-group{
+            margin:35px 0;
+            font-size:34px;
+        }
+
+        .radio-group p{
+            font-size:38px;
+            font-weight:bold;
+        }
+
+        .radio-group label{
+            display:block;
+            margin:15px 0;
+        }
+
+        input[type="radio"]{
+            transform:scale(2);
+            margin-right:20px;
+        }
+
+        button{
+            padding:18px 50px;
+            font-size:30px;
+            border:none;
+            border-radius:8px;
+            background:white;
+            color:black;
+            cursor:pointer;
+            margin-top:30px;
+        }
+
+        button:hover{
+            background:#d9d9d9;
+        }
+
+        .hidden{
+            display:none;
+        }
+
+        iframe{
+            width:100%;
+            height:750px;
+            border:none;
+            border-radius:10px;
+            background:white;
+        }
+
+        #gameTitle{
+            font-size:45px;
+            margin-bottom:20px;
+        }
+
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Welcome to Memory Task</h1>
+
+    <!-- FORM SECTION -->
+
+    <div id="formSection">
+
+        <h2>Participant Details</h2>
+
+        <form id="participantForm">
+
+            <div class="form-group">
+                <input type="text"
+                       id="name"
+                       placeholder="Student Name"
+                       required>
+            </div>
+
+            <div class="form-group">
+                <input type="text"
+                       id="register"
+                       placeholder="Register Number"
+                       required>
+            </div>
+
+            <div class="form-group">
+                <input type="number"
+                       id="age"
+                       placeholder="Age"
+                       required>
+            </div>
+
+            <!-- GENDER -->
+
+            <div class="radio-group">
+
+                <p>Gender:</p>
+
+                <label>
+                    <input type="radio"
+                           name="gender"
+                           value="Female"
+                           required>
+                    Female
+                </label>
+
+                <label>
+                    <input type="radio"
+                           name="gender"
+                           value="Male">
+                    Male
+                </label>
+
+                <label>
+                    <input type="radio"
+                           name="gender"
+                           value="Prefer not to say">
+                    Prefer not to say
+                </label>
+
+                <label>
+                    <input type="radio"
+                           name="gender"
+                           value="Third Gender">
+                    Third Gender
+                </label>
+
+            </div>
+
+            <!-- COURSE -->
+
+            <div class="form-group">
+
+                <select id="course" required>
+
+                    <option value="">
+                        Select Course
+                    </option>
+
+                    <option>B.E</option>
+                    <option>B.Tech</option>
+                    <option>M.E</option>
+                    <option>M.Tech</option>
+                    <option>MCA</option>
+                    <option>MBA</option>
+
+                </select>
+
+            </div>
+
+            <!-- DEPARTMENT -->
+
+            <div class="form-group">
+
+                <input type="text"
+                       id="department"
+                       placeholder="Department"
+                       required>
+
+            </div>
+
+            <!-- YEAR -->
+
+            <div class="form-group">
+
+                <select id="year" required>
+
+                    <option value="">
+                        Year of Study
+                    </option>
+
+                    <option>1st Year</option>
+                    <option>2nd Year</option>
+                    <option>3rd Year</option>
+                    <option>4th Year</option>
+
+                </select>
+
+            </div>
+
+            <!-- FACULTY -->
+
+            <div class="form-group">
+
+                <input type="text"
+                       id="faculty"
+                       placeholder="Faculty Name"
+                       required>
+
+            </div>
+
+            <!-- PLACE -->
+
+            <div class="radio-group">
+
+                <p>Place:</p>
+
+                <label>
+                    <input type="radio"
+                           name="place"
+                           value="Rural"
+                           required>
+                    Rural
+                </label>
+
+                <label>
+                    <input type="radio"
+                           name="place"
+                           value="Urban">
+                    Urban
+                </label>
+
+                <label>
+                    <input type="radio"
+                           name="place"
+                           value="Sub-Urban">
+                    Sub-Urban
+                </label>
+
+            </div>
+
+            <!-- RESIDENCE -->
+
+            <div class="form-group">
+
+                <select id="residence" required>
+
+                    <option value="">
+                        Type of Residence
+                    </option>
+
+                    <option>Hostel</option>
+                    <option>Home</option>
+                    <option>PG</option>
+
+                </select>
+
+            </div>
+
+            <!-- PARTICIPATION -->
+
+            <div class="radio-group">
+
+                <p>Your participation is voluntary:</p>
+
+                <label>
+                    <input type="radio"
+                           name="voluntary"
+                           value="Yes"
+                           required>
+                    Yes
+                </label>
+
+                <label>
+                    <input type="radio"
+                           name="voluntary"
+                           value="No">
+                    No
+                </label>
+
+            </div>
+
+            <button type="submit">
+                Start Experiment
+            </button>
+
+        </form>
+
+    </div>
+
+    <!-- GAME SECTION -->
+
+    <div id="gameSection" class="hidden">
+
+        <h2 id="gameTitle">
+            Game 1
+        </h2>
+
+        <iframe id="gameFrame" src=""></iframe>
+
+        <br>
+
+        <button id="nextBtn">
+            Next Game
+        </button>
+
+    </div>
+
+</div>
+
+<script>
+
+    const games = [
+        "game1.html",
+        "game2.html"
+    ];
+
+    let currentGame = 0;
+
+    const form =
+        document.getElementById("participantForm");
+
+    const formSection =
+        document.getElementById("formSection");
+
+    const gameSection =
+        document.getElementById("gameSection");
+
+    const gameTitle =
+        document.getElementById("gameTitle");
+
+    const gameFrame =
+        document.getElementById("gameFrame");
+
+    const nextBtn =
+        document.getElementById("nextBtn");
+
+    window.participantData = {};
+    window.participantId = "";
+
+    form.addEventListener("submit", function(e){
+
+        e.preventDefault();
+
+        const gender =
+            document.querySelector(
+                'input[name="gender"]:checked'
+            )?.value || "";
+
+        const place =
+            document.querySelector(
+                'input[name="place"]:checked'
+            )?.value || "";
+
+        const voluntary =
+            document.querySelector(
+                'input[name="voluntary"]:checked'
+            )?.value || "";
+
+        window.participantData = {
+
+            name:
+            document.getElementById("name").value,
+
+            register:
+            document.getElementById("register").value,
+
+            age:
+            document.getElementById("age").value,
+
+            gender: gender,
+
+            course:
+            document.getElementById("course").value,
+
+            department:
+            document.getElementById("department").value,
+
+            year:
+            document.getElementById("year").value,
+
+            faculty:
+            document.getElementById("faculty").value,
+
+            place: place,
+
+            residence:
+            document.getElementById("residence").value,
+
+            voluntary: voluntary
+        };
+
+        saveParticipantInfo();
+
+        formSection.classList.add("hidden");
+
+        gameSection.classList.remove("hidden");
+
+        loadGame();
+    });
+
+    function loadGame(){
+
+        if(currentGame < games.length){
+
+            gameTitle.innerText =
+                "Game " + (currentGame + 1);
+
+            gameFrame.src =
+                games[currentGame];
+
+        }else{
+
+            gameTitle.innerHTML =
+                "Experiment Completed 🎉";
+
+            gameFrame.style.display = "none";
+
+            nextBtn.style.display = "none";
+        }
+    }
+
+    nextBtn.addEventListener("click", function(){
+
+        currentGame++;
+
+        loadGame();
+    });
+
+</script>
+
+<!-- FIREBASE -->
+
+<script type="module">
+
+    import { initializeApp }
+        from
+            "https://www.gstatic.com/firebasejs/9.23.0/firebase-app.js";
+
+    import {
+        getDatabase,
+        ref,
+        set,
+        push
+    }
+        from
+            "https://www.gstatic.com/firebasejs/9.23.0/firebase-database.js";
+
+    const firebaseConfig = {
+
+        apiKey:
+            "AIzaSyDfCPb9G9mdW3PlwTBw6n27sw7mDjtqUHs",
+
+        authDomain:
+            "vrmb-cc18d.firebaseapp.com",
+
+        projectId:
+            "vrmb-cc18d",
+
+        storageBucket:
+            "vrmb-cc18d.firebasestorage.app",
+
+        messagingSenderId:
+            "22907398431",
+
+        appId:
+            "1:22907398431:web:8a7db828c9540f1a0fe82a",
+
+        measurementId:
+            "G-TQNXX2576Y",
+
+        databaseURL:
+            "https://vrmb-cc18d-default-rtdb.firebaseio.com/"
+    };
+
+    const app =
+        initializeApp(firebaseConfig);
+
+    const db =
+        getDatabase(app);
+
+    window.saveParticipantInfo =
+        function(){
+
+            window.participantId =
+                window.participantData.name +
+                "_" +
+                Date.now();
+
+            window.participantData.id =
+                window.participantId;
+
+            return set(
+                ref(
+                    db,
+                    "participants/" +
+                    window.participantId +
+                    "/info"
+                ),
+                window.participantData
+            );
+        };
+
+    window.saveToFirebase =
+        function(gameName, result){
+
+            const gameRef =
+                ref(
+                    db,
+                    "participants/" +
+                    window.participantId +
+                    "/" +
+                    gameName
+                );
+
+            return push(gameRef, {
+
+                ...result,
+
+                timestamp:
+                    new Date().toISOString()
+
+            });
+        };
+
+    window.addEventListener(
+        "message",
+        (event)=>{
+
+            if(
+                !event.data ||
+                !event.data.game ||
+                !event.data.result
+            ) return;
+
+            console.log(
+                "Received:",
+                event.data
+            );
+
+            window.saveToFirebase(
+                event.data.game,
+                event.data.result
+            )
+                .then(()=>{
+                    console.log(
+                        "Saved Successfully"
+                    );
+                })
+                .catch((err)=>{
+                    console.log(err);
+                });
+        });
+
+</script>
+
+</body>
+</html>
